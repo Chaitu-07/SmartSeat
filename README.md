@@ -32,6 +32,20 @@ React frontend → Flask REST API → PostgreSQL
                     ├── Simulated payments
                     └── Admin dashboard
 ```
+## Project Screenshots
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Seat Selection
+![Seat Selection](screenshots/Seat-Selection.png)
+
+### My Bookings
+![My Bookings](screenshots/My-Bookings.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/Admin-Dashboard.png)
+
 
 ## Local Setup (Windows PowerShell)
 
