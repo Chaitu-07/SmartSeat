@@ -10,9 +10,15 @@ sample_events = [
 ]
 
 with app.app_context():
+    now = datetime.now(timezone.utc)
+
     for index, (name, description, venue) in enumerate(sample_events):
         existing = db.session.execute(
-            db.select(Event).where(Event.name == name, Event.venue == venue)
+            db.select(Event).where(
+                Event.name == name,
+                Event.venue == venue,
+                Event.starts_at > now
+            )
         ).scalars().first()
 
         if existing:
@@ -22,7 +28,7 @@ with app.app_context():
             name=name,
             description=description,
             venue=venue,
-            starts_at=datetime.now(timezone.utc) + timedelta(days=7 + index * 3)
+            starts_at=now + timedelta(days=7 + index * 3)
         )
 
         db.session.add(event)
